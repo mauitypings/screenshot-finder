@@ -205,7 +205,7 @@ async function readQueue(){
 function drawReading(){
   const n = waiting().length, p = $('reading');
   p.hidden = !n;
-  p.textContent = busy ? `Reading the words in ${plural(n,'picture')}. Keep the app open ♡` : `${plural(n,'picture')} still to be read. Go online once so the app can get its word reader.`;
+  p.textContent = busy ? `Reading the words in ${plural(n,'picture')}. Keep the app open ✦` : `${plural(n,'picture')} still to be read. Go online once so the app can get its word reader.`;
 }
 
 /* ---------- searching ---------- */
@@ -400,7 +400,7 @@ $('ef').addEventListener('submit', async ev => {
       await patch(editId, data); note('Changes saved.', 2500);
     } else {
       const n = await saveDraft(); S.q = ''; $('q').value = ''; if(!picked.includes(S.tag)) S.tag = '';
-      note(n===1 ? 'Screenshot saved ♡' : `${n} screenshots saved ♡`, 3000);
+      note(n===1 ? 'Screenshot saved ✦' : `${n} screenshots saved ✦`, 3000);
       try { navigator.storage && navigator.storage.persist && navigator.storage.persist().then(drawStorage,()=>{}); } catch(e){}
     }
     saving = false; closeSheet(); route(); readQueue();
@@ -501,7 +501,7 @@ $('rFile').addEventListener('change', async () => {
       } catch(e){ if(e && e.name==='QuotaExceededError'){ full = e; break; } bad++; }
     }
     working = false; route(); readQueue();
-    note(full ? `Restored ${ok} of ${fresh.length}, then your phone ran out of space for this app.` : bad ? `Restored ${ok}. ${bad} couldn't be read from the file.` : `Restored ${plural(ok,'screenshot')} ♡`, 8000);
+    note(full ? `Restored ${ok} of ${fresh.length}, then your phone ran out of space for this app.` : bad ? `Restored ${ok}. ${bad} couldn't be read from the file.` : `Restored ${plural(ok,'screenshot')} ✦`, 8000);
   });
 });
 

@@ -1,7 +1,7 @@
 // Keeps the app working offline. Change VERSION whenever you update a file.
-const VERSION = 'shots-v1';
+const VERSION = 'shots-v4';
 const READER = 'shots-reader-v1';      // the word reader: big, rarely changes
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'ocr/tesseract.min.js', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'art/kitten.svg', 'art/kitten-asleep.svg', 'art/sky.svg', 'ocr/tesseract.min.js', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shots</title>
+<meta name="description" content="Keep your important screenshots in one place and find them again by searching.">
+<meta name="theme-color" content="#d9738f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shots">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="title"><svg class="bow" viewBox="0 0 76 56" aria-hidden="true"><g fill="#f8cdd8" stroke="#d9738f" stroke-width="2.5" stroke-linejoin="round"><path d="M36 24C26 8 6 6 5 18c-1 11 18 14 31 8z"/><path d="M40 24C50 8 70 6 71 18c1 11-18 14-31 8z"/><path d="M34 28 24 52l8-3 4 6 2-27zM42 28l10 24-8-3-4 6-2-27z"/></g><circle cx="38" cy="26" r="6" fill="#d9738f"/></svg><h1>Shots</h1></div>
+  <p class="sub" id="sub">your important screenshots, easy to find</p>
+</header>
+<button class="fab" type="button" data-act="add" aria-label="Add screenshots">+</button>
+<input type="file" id="pick" class="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+<div id="note" class="note" role="status" hidden></div>
+
+<main class="wrap">
+  <section id="home">
+    <div id="install" class="install" hidden>
+      <span><b>Put this on your Home Screen first.</b> In Safari, tap Share (it may be inside the ••• button), then <b>Add to Home Screen</b>. Pictures you add here in Safari don't move to the Home Screen app.</span>
+      <button type="button" data-act="hideInstall" aria-label="Hide this tip">×</button>
+    </div>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search a label, tag or word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search your screenshots">
+      <button type="button" id="qx" data-act="clear" aria-label="Clear search" hidden>×</button>
+    </div>
+    <div id="tagbar" class="tagbar" role="group" aria-label="Filter by tag"></div>
+    <p id="reading" class="reading" hidden></p>
+    <h2 id="listT">Saved</h2>
+    <div id="list"></div>
+    <button type="button" id="more" class="sec wide" data-act="more" hidden>Show more</button>
+    <h2>Backup</h2>
+    <div class="tools card">
+      <p id="bkInfo"></p>
+      <div class="row">
+        <button class="sec" type="button" data-act="backup">Save backup</button>
+        <button class="sec" type="button" data-act="restore">Restore</button>
+      </div>
+      <input type="file" id="rFile" class="file" accept=".zip,application/zip" tabindex="-1" aria-hidden="true">
+      <p id="stInfo" class="small"></p>
+    </div>
+  </section>
+
+  <section id="one" hidden>
+    <button class="back" type="button" data-act="home">‹ All screenshots</button>
+    <div class="card shot">
+      <button type="button" class="pic" data-act="zoom" aria-label="Open the picture full screen"><img id="oImg" alt=""></button>
+      <div class="body">
+        <h2 id="oLabel"></h2>
+        <p id="oMeta" class="small"></p>
+        <div id="oTags" class="chips left"></div>
+        <p id="oNote" class="onote"></p>
+      </div>
+    </div>
+    <div class="row gap">
+      <button class="pri" type="button" data-act="edit">Edit</button>
+      <button class="sec" type="button" data-act="share">Share</button>
+      <button class="danger" type="button" data-act="del">Delete</button>
+    </div>
+    <details class="more card">
+      <summary>Words in the picture</summary>
+      <p id="oText" class="otext"></p>
+      <div class="row">
+        <button class="sec" type="button" data-act="copy" id="oCopy">Copy words</button>
+        <button class="sec" type="button" data-act="reread">Read again</button>
+      </div>
+    </details>
+  </section>
+</main>
+
+<div id="view" class="view" hidden>
+  <button type="button" class="vx" data-act="unzoom" aria-label="Close the picture">×</button>
+  <div class="vs"><img id="vImg" data-act="bigger" alt=""></div>
+</div>
+
+<div id="sheet" class="ov" hidden>
+  <form id="ef" class="panel" novalidate>
+    <h3 id="efT">Add</h3>
+    <p id="efP" class="small center" hidden></p>
+    <div id="rows" class="rows"></div>
+    <label id="lbBox">Label<input id="eLabel" maxlength="80" autocomplete="off" placeholder="e.g. dorm water receipt"></label>
+    <div class="fld"><span id="tagT">Tags</span><div class="chips left" id="eTags"></div>
+      <div class="newtag"><input id="eNew" maxlength="24" autocomplete="off" placeholder="New tag" aria-label="New tag" enterkeyhint="done"><button type="button" class="sec" data-act="addtag">Add tag</button></div></div>
+    <label id="ntBox">Note (optional)<textarea id="eNote" maxlength="1000" rows="2" placeholder="Anything that helps you find it"></textarea></label>
+    <label id="txBox">Words in the picture<textarea id="eText" rows="4" placeholder="Fix anything the app read wrong"></textarea></label>
+    <p id="efErr" class="err" role="alert"></p>
+    <div class="row">
+      <button type="button" class="sec" data-act="close" id="efNo">Cancel</button>
+      <button class="pri" type="submit" id="efSave">Save</button>
+    </div>
+  </form>
+</div>
+
+<div id="cfm" class="ov" hidden>
+  <div class="panel cf" role="dialog" aria-modal="true" aria-labelledby="cfT">
+    <h3 id="cfT"></h3>
+    <p id="cfP"></p>
+    <div class="row">
+      <button type="button" class="sec" data-act="cfNo" id="cfNo">Cancel</button>
+      <button type="button" class="pri" data-act="cfYes" id="cfOk">OK</button>
+    </div>
+  </div>
+</div>
+<script src="ocr/tesseract.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
